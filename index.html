@@ -25,7 +25,6 @@
     overflow: hidden;
   }
 
-  /* Header */
   .header {
     display: flex;
     align-items: center;
@@ -46,10 +45,9 @@
     font-size: 18px;
     font-weight: 600;
     color: var(--text-dark);
-    margin-right: 30px; /* offset for back button */
+    margin-right: 30px;
   }
 
-  /* Content */
   .container {
     padding: 0 24px;
     flex: 1;
@@ -88,7 +86,6 @@
     line-height: 1.5;
   }
 
-  /* Form */
   .form-group {
     margin-bottom: 20px;
   }
@@ -122,7 +119,6 @@
     font-size: 14px;
   }
 
-  /* Error Msg */
   .error-msg {
     color: var(--danger);
     font-size: 13px;
@@ -131,7 +127,6 @@
     font-weight: 500;
   }
 
-  /* Button */
   .btn-login {
     width: 100%;
     padding: 18px;
@@ -150,7 +145,6 @@
     opacity: 0.8;
   }
 
-  /* Jumpscare Overlay */
   .jumpscare {
     position: fixed;
     top: 0; left: 0; width: 100vw; height: 100vh;
@@ -180,16 +174,14 @@
 </head>
 <body>
 
-  <!-- Jumpscare Layer (Tersembunyi) -->
+  <!-- Jumpscare Layer -->
   <div class="jumpscare" id="jumpscare">
-    <!-- Ganti src dengan gambar jumpscare yang kamu mau -->
-    <img src="https://i.pinimg.com/originals/2a/4d/03/2a4d03c3e9e9e3d1e1c1b1a1d1e1f1.jpg" alt="Scary" onerror="this.src='https://i.ibb.co.com/3mK1rK5Z/avatar-zelz.png'">
+    <img src="jumpscare.jpg" alt="Scary">
   </div>
 
-  <!-- Audio Jumpscare (Disiapkan tapi belum di-play) -->
+  <!-- Audio Jumpscare -->
   <audio id="sfx-horror" preload="auto">
-    <!-- Ganti src dengan URL suara horror (mp3) -->
-    <source src="https://www.myinstants.com/media/sounds/granny-scream.mp3" type="audio/mpeg">
+    <source src="suara.mp3" type="audio/mpeg">
   </audio>
 
   <!-- Main UI -->
@@ -223,19 +215,16 @@
   </div>
 
 <script>
-  const TARGET_PASS = "tifa kacci"; // Sandi yang dicari
+  const TARGET_PASS = "tifa kacci";
   const audio = document.getElementById('sfx-horror');
   const jumpscare = document.getElementById('jumpscare');
   const errorMsg = document.getElementById('errorMsg');
   const passwordInput = document.getElementById('passwordInput');
 
-  // Fungsi utama untuk ngecek sandi
   function checkPassword() {
-    // Ubah ke huruf kecil semua agar tidak case-sensitive
     const inputVal = passwordInput.value.toLowerCase().trim(); 
 
     if (inputVal === TARGET_PASS) {
-      // Jika benar: Munculkan jumpscare & suara
       errorMsg.style.display = 'none';
       
       if(audio) {
@@ -245,24 +234,13 @@
 
       jumpscare.classList.add('show');
       
-      // Getar HP
-      if (navigator.vibrate) navigator.vibrate([200, 100, 200, 100, 500]);
-
-      // Opsional: Balikin ke normal setelah 3 detik (kalau mau dipakai lagi)
-      /*
-      setTimeout(() => {
-        jumpscare.classList.remove('show');
-        if(audio) audio.pause();
-      }, 3000);
-      */
+      if (navigator.vibrate) navigator.vibrate([200, 100, 200, 500]);
     } else {
-      // Jika salah: Munculkan error
       errorMsg.style.display = 'block';
       passwordInput.style.borderColor = '#E74C3C';
       
       if (navigator.vibrate) navigator.vibrate(100);
 
-      // Hilangkan garis merah saat user ngetik lagi
       passwordInput.addEventListener('input', function() {
         errorMsg.style.display = 'none';
         passwordInput.style.borderColor = '#E0E0E0';
@@ -272,4 +250,4 @@
 </script>
 
 </body>
-  </html>
+</html>
