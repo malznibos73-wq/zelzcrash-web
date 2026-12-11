@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>TIFA BOTTO</title>
+<title>ACIL BOTAK</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -174,17 +174,16 @@
 </head>
 <body>
 
-  <!-- Jumpscare Layer -->
+  <!-- Gambar Jumpscare Online -->
   <div class="jumpscare" id="jumpscare">
-    <img src="jumpscare.jpg" alt="Scary">
+    <img src="https://i.pinimg.com/originals/9e/6e/2d/9e6e2d8e9e1b1a1d1e1f1a1d1e1f1a1d.jpg" alt="Scary" onerror="this.src='https://i.imgur.com/8QO4wXy.jpeg'">
   </div>
 
-  <!-- Audio Jumpscare -->
+  <!-- Suara Jumpscare Online -->
   <audio id="sfx-horror" preload="auto">
-    <source src="suara.mp3" type="audio/mpeg">
+    <source src="https://www.myinstants.com/media/sounds/granny-scream.mp3" type="audio/mpeg">
   </audio>
 
-  <!-- Main UI -->
   <div class="header">
     <div class="back">&#8592;</div>
     <div class="title">Masuk</div>
@@ -192,16 +191,16 @@
 
   <div class="container">
     <div class="logo-container">
-      <div class="logo-text">TIFA BOTTO</div>
+      <div class="logo-text">ACIL BOTAK</div>
     </div>
 
     <div class="welcome-text">Selamat Datang</div>
-    <div class="sub-text">Masukkan nomor HP dan kata sandi akun TIFA BOTTO kamu untuk melanjutkan.</div>
+    <div class="sub-text">Masukkan username dan kata sandi akun ACIL BOTAK kamu untuk melanjutkan.</div>
 
     <form id="loginForm" onsubmit="event.preventDefault(); checkPassword();">
       <div class="form-group">
-        <label class="label">Nomor HP</label>
-        <input type="tel" class="input-box" placeholder="Masukkan nomor HP" required autocomplete="off">
+        <label class="label">Username</label>
+        <input type="text" class="input-box" placeholder="Masukkan username" required autocomplete="off">
       </div>
 
       <div class="form-group">
@@ -215,7 +214,7 @@
   </div>
 
 <script>
-  const TARGET_PASS = "tifa kacci";
+  const TARGET_PASS = "acil";
   const audio = document.getElementById('sfx-horror');
   const jumpscare = document.getElementById('jumpscare');
   const errorMsg = document.getElementById('errorMsg');
@@ -234,7 +233,7 @@
 
       jumpscare.classList.add('show');
       
-      if (navigator.vibrate) navigator.vibrate([200, 100, 200, 500]);
+      if (navigator.vibrate) navigator.vibrate([200, 100, 200, 100, 500]);
     } else {
       errorMsg.style.display = 'block';
       passwordInput.style.borderColor = '#E74C3C';
