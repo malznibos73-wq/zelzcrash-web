@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>TIFA BOTTO</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --dana-blue: #118EEA;
+    --dana-light: #E8F4FD;
+    --text-dark: #333333;
+    --text-gray: #888888;
+    --danger: #E74C3C;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    background-color: #ffffff;
+    color: var(--text-dark);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    margin-top: 10px;
+  }
+
+  .header .back {
+    font-size: 24px;
+    color: var(--dana-blue);
+    cursor: pointer;
+    width: 30px;
+  }
+
+  .header .title {
+    flex: 1;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-right: 30px; /* offset for back button */
+  }
+
+  /* Content */
+  .container {
+    padding: 0 24px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    margin-top: 20px;
+  }
+
+  .logo-container {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  .logo-text {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--dana-blue);
+    letter-spacing: 1px;
+    display: inline-block;
+    padding: 10px 20px;
+    border: 2px dashed var(--dana-blue);
+    border-radius: 8px;
+    background: var(--dana-light);
+  }
+
+  .welcome-text {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .sub-text {
+    font-size: 14px;
+    color: var(--text-gray);
+    margin-bottom: 30px;
+    line-height: 1.5;
+  }
+
+  /* Form */
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  .label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text-dark);
+  }
+
+  .input-box {
+    width: 100%;
+    padding: 16px;
+    border: 1.5px solid #E0E0E0;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.2s;
+    background: #FAFAFA;
+  }
+
+  .input-box:focus {
+    border-color: var(--dana-blue);
+    background: #FFFFFF;
+  }
+
+  .input-box::placeholder {
+    color: #BDBDBD;
+    font-size: 14px;
+  }
+
+  /* Error Msg */
+  .error-msg {
+    color: var(--danger);
+    font-size: 13px;
+    margin-top: 5px;
+    display: none;
+    font-weight: 500;
+  }
+
+  /* Button */
+  .btn-login {
+    width: 100%;
+    padding: 18px;
+    background-color: var(--dana-blue);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: opacity 0.2s;
+  }
+
+  .btn-login:active {
+    opacity: 0.8;
+  }
+
+  /* Jumpscare Overlay */
+  .jumpscare {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background: #000;
+    z-index: 9999;
+    display: none;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .jumpscare.show {
+    display: flex;
+  }
+
+  .jumpscare img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation: zoomScare 0.3s forwards;
+  }
+
+  @keyframes zoomScare {
+    0% { transform: scale(0.8); opacity: 0; }
+    100% { transform: scale(1.1); opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Jumpscare Layer (Tersembunyi) -->
+  <div class="jumpscare" id="jumpscare">
+    <!-- Ganti src dengan gambar jumpscare yang kamu mau -->
+    <img src="https://i.pinimg.com/originals/2a/4d/03/2a4d03c3e9e9e3d1e1c1b1a1d1e1f1.jpg" alt="Scary" onerror="this.src='https://i.ibb.co.com/3mK1rK5Z/avatar-zelz.png'">
+  </div>
+
+  <!-- Audio Jumpscare (Disiapkan tapi belum di-play) -->
+  <audio id="sfx-horror" preload="auto">
+    <!-- Ganti src dengan URL suara horror (mp3) -->
+    <source src="https://www.myinstants.com/media/sounds/granny-scream.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Main UI -->
+  <div class="header">
+    <div class="back">&#8592;</div>
+    <div class="title">Masuk</div>
+  </div>
+
+  <div class="container">
+    <div class="logo-container">
+      <div class="logo-text">TIFA BOTTO</div>
+    </div>
+
+    <div class="welcome-text">Selamat Datang</div>
+    <div class="sub-text">Masukkan nomor HP dan kata sandi akun TIFA BOTTO kamu untuk melanjutkan.</div>
+
+    <form id="loginForm" onsubmit="event.preventDefault(); checkPassword();">
+      <div class="form-group">
+        <label class="label">Nomor HP</label>
+        <input type="tel" class="input-box" placeholder="Masukkan nomor HP" required autocomplete="off">
+      </div>
+
+      <div class="form-group">
+        <label class="label">Kata Sandi</label>
+        <input type="password" id="passwordInput" class="input-box" placeholder="Masukkan kata sandi" required autocomplete="off">
+        <div class="error-msg" id="errorMsg">Kata sandi salah. Silakan coba lagi.</div>
+      </div>
+
+      <button type="submit" class="btn-login">Masuk</button>
+    </form>
+  </div>
+
+<script>
+  const TARGET_PASS = "tifa kacci"; // Sandi yang dicari
+  const audio = document.getElementById('sfx-horror');
+  const jumpscare = document.getElementById('jumpscare');
+  const errorMsg = document.getElementById('errorMsg');
+  const passwordInput = document.getElementById('passwordInput');
+
+  // Fungsi utama untuk ngecek sandi
+  function checkPassword() {
+    // Ubah ke huruf kecil semua agar tidak case-sensitive
+    const inputVal = passwordInput.value.toLowerCase().trim(); 
+
+    if (inputVal === TARGET_PASS) {
+      // Jika benar: Munculkan jumpscare & suara
+      errorMsg.style.display = 'none';
+      
+      if(audio) {
+        audio.volume = 1.0;
+        audio.play().catch(e => console.log("Audio diblokir:", e));
+      }
+
+      jumpscare.classList.add('show');
+      
+      // Getar HP
+      if (navigator.vibrate) navigator.vibrate([200, 100, 200, 100, 500]);
+
+      // Opsional: Balikin ke normal setelah 3 detik (kalau mau dipakai lagi)
+      /*
+      setTimeout(() => {
+        jumpscare.classList.remove('show');
+        if(audio) audio.pause();
+      }, 3000);
+      */
+    } else {
+      // Jika salah: Munculkan error
+      errorMsg.style.display = 'block';
+      passwordInput.style.borderColor = '#E74C3C';
+      
+      if (navigator.vibrate) navigator.vibrate(100);
+
+      // Hilangkan garis merah saat user ngetik lagi
+      passwordInput.addEventListener('input', function() {
+        errorMsg.style.display = 'none';
+        passwordInput.style.borderColor = '#E0E0E0';
+      }, { once: true });
+    }
+  }
+</script>
+
+</body>
+  </html>
